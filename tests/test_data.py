@@ -1,4 +1,4 @@
-"""Run with unittest; temporary fixtures stay inside this data namespace."""
+"""Run with unittest; temporary fixtures stay beside this public test module."""
 
 from __future__ import annotations
 
