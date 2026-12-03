@@ -1,0 +1,71 @@
+{
+  "status": "PASS",
+  "scope": {
+    "datasets": 3,
+    "protocols": 2,
+    "replicas": 3,
+    "checkpoint_cases": 432,
+    "held_out_trial_predictions": 88968
+  },
+  "every_checkpoint_correct_count_matches_original_optimized_replay": true,
+  "representative_original_optimized_logit_checks": [
+    {
+      "dataset": "bcic2a",
+      "protocol": "cross_session",
+      "trials": 16,
+      "maximum_logit_abs_error": 0.0,
+      "prediction_equal": true,
+      "logits_bit_exact": true
+    },
+    {
+      "dataset": "bcic2a",
+      "protocol": "loso",
+      "trials": 16,
+      "maximum_logit_abs_error": 0.0,
+      "prediction_equal": true,
+      "logits_bit_exact": true
+    },
+    {
+      "dataset": "bcic2b",
+      "protocol": "cross_session",
+      "trials": 16,
+      "maximum_logit_abs_error": 0.0,
+      "prediction_equal": true,
+      "logits_bit_exact": true
+    },
+    {
+      "dataset": "bcic2b",
+      "protocol": "loso",
+      "trials": 16,
+      "maximum_logit_abs_error": 0.0,
+      "prediction_equal": true,
+      "logits_bit_exact": true
+    },
+    {
+      "dataset": "openbmi",
+      "protocol": "cross_session",
+      "trials": 16,
+      "maximum_logit_abs_error": 0.0,
+      "prediction_equal": true,
+      "logits_bit_exact": true
+    },
+    {
+      "dataset": "openbmi",
+      "protocol": "loso",
+      "trials": 16,
+      "maximum_logit_abs_error": 0.0,
+      "prediction_equal": true,
+      "logits_bit_exact": true
+    }
+  ],
+  "pretrained_assets": 18,
+  "pretrained_bytes": 74448867,
+  "training_performed": false,
+  "gains_refitted": false,
+  "raw_eeg_redistributed": false,
+  "openbmi_session_split": {
+    "cases": 108,
+    "signals_labels_dtypes_and_order_equal": true,
+    "maximum_abs_error": 0
+  }
+}

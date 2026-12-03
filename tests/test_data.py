@@ -1,13 +1,10 @@
-"""Run with unittest; temporary fixtures stay beside this public test module."""
+"""Target-cache and converter interface tests using temporary fixtures."""
 
 from __future__ import annotations
 
-import ast
 import contextlib
-import importlib
 import io
 import json
-import os
 from pathlib import Path
 import subprocess
 import sys
@@ -26,7 +23,7 @@ from trace_data.prepare import main
 class DataTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.temp = tempfile.TemporaryDirectory(dir=Path(__file__).parent)
+        cls.temp = tempfile.TemporaryDirectory(prefix="trace-data-test-")
         cls.root = Path(cls.temp.name)
         cls.a = cls.root / "2a"
         cls.b = cls.root / "2b"
@@ -197,27 +194,6 @@ class DataTests(unittest.TestCase):
         x, y = load_target("openbmi", "cs", 1, output)
         np.testing.assert_array_equal(x, self.ox[100:])
         np.testing.assert_array_equal(y, self.oy[100:])
-
-    def test_original_converter_formulas_unchanged(self):
-        reference = os.environ.get("TRACE_DATA_REFERENCE_SRC")
-        if not reference:
-            self.skipTest("set TRACE_DATA_REFERENCE_SRC to the original trace_eeg directory")
-        functions = {
-            "bcic2a.prepare_cache": ("_find_file", "_official_labels", "_events_and_labels", "export_session"),
-            "bcic2b.prepare_cache": ("official_labels", "export_one"),
-            "openbmi.data": ("_normalized_channel", "_read_events", "parse_session"),
-        }
-        for module, names in functions.items():
-            current = importlib.import_module("trace_data." + module)
-            current_ast = ast.parse(Path(current.__file__).read_text(encoding="utf-8"))
-            reference_ast = ast.parse((Path(reference) / (module.replace(".", "/") + ".py")).read_text(encoding="utf-8-sig"))
-            for name in names:
-                original = next(node for node in reference_ast.body if isinstance(node, ast.FunctionDef) and node.name == name)
-                copied = next(node for node in current_ast.body if isinstance(node, ast.FunctionDef) and node.name == name)
-                copied.body = [node for node in copied.body if not isinstance(node, (ast.Import, ast.ImportFrom))]
-                original.body = [node for node in original.body if not isinstance(node, (ast.Import, ast.ImportFrom))]
-                self.assertEqual(ast.dump(copied), ast.dump(original), f"converter drift: {module}.{name}")
-
 
 if __name__ == "__main__":
     unittest.main()

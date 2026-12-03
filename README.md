@@ -55,6 +55,9 @@ Macro-F1 (0–1), and Cohen's kappa. The aggregate first averages replicas withi
 each subject, then reports the subject mean and sample SD (`ddof=1`). It does
 not pool trials or ensemble predictions across replicas.
 
+Verified optimized-graph results and per-checkpoint metrics are available in
+[Results](docs/results.md) and [results.json](docs/results.json).
+
 ## Predict an input file
 
 An NPZ input contains `x` with shape `[trials, channels, samples]` or
