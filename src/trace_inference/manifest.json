@@ -1,0 +1,179 @@
+{
+  "schema_version": 1,
+  "repository": "guozhichen/TRACE",
+  "release_tag": "inference-v1",
+  "graph": "optimized-fp32-d31",
+  "cases": 432,
+  "scope": {
+    "bcic2a/loso": 27,
+    "bcic2a/cross_session": 27,
+    "bcic2b/loso": 27,
+    "bcic2b/cross_session": 27,
+    "openbmi/loso": 162,
+    "openbmi/cross_session": 162
+  },
+  "assets": [
+    {
+      "name": "trace-inference-v1__bcic2a__loso__replica1.tar.gz",
+      "dataset": "bcic2a",
+      "protocol": "loso",
+      "replica": 1,
+      "subjects": 9,
+      "size_bytes": 3424250,
+      "path_prefix": "models/bcic2a/loso/replica1"
+    },
+    {
+      "name": "trace-inference-v1__bcic2a__loso__replica2.tar.gz",
+      "dataset": "bcic2a",
+      "protocol": "loso",
+      "replica": 2,
+      "subjects": 9,
+      "size_bytes": 3432758,
+      "path_prefix": "models/bcic2a/loso/replica2"
+    },
+    {
+      "name": "trace-inference-v1__bcic2a__loso__replica3.tar.gz",
+      "dataset": "bcic2a",
+      "protocol": "loso",
+      "replica": 3,
+      "subjects": 9,
+      "size_bytes": 3429099,
+      "path_prefix": "models/bcic2a/loso/replica3"
+    },
+    {
+      "name": "trace-inference-v1__bcic2a__cross_session__replica1.tar.gz",
+      "dataset": "bcic2a",
+      "protocol": "cross_session",
+      "replica": 1,
+      "subjects": 9,
+      "size_bytes": 1211688,
+      "path_prefix": "models/bcic2a/cross_session/replica1"
+    },
+    {
+      "name": "trace-inference-v1__bcic2a__cross_session__replica2.tar.gz",
+      "dataset": "bcic2a",
+      "protocol": "cross_session",
+      "replica": 2,
+      "subjects": 9,
+      "size_bytes": 1212087,
+      "path_prefix": "models/bcic2a/cross_session/replica2"
+    },
+    {
+      "name": "trace-inference-v1__bcic2a__cross_session__replica3.tar.gz",
+      "dataset": "bcic2a",
+      "protocol": "cross_session",
+      "replica": 3,
+      "subjects": 9,
+      "size_bytes": 1211417,
+      "path_prefix": "models/bcic2a/cross_session/replica3"
+    },
+    {
+      "name": "trace-inference-v1__bcic2b__loso__replica1.tar.gz",
+      "dataset": "bcic2b",
+      "protocol": "loso",
+      "replica": 1,
+      "subjects": 9,
+      "size_bytes": 699444,
+      "path_prefix": "models/bcic2b/loso/replica1"
+    },
+    {
+      "name": "trace-inference-v1__bcic2b__loso__replica2.tar.gz",
+      "dataset": "bcic2b",
+      "protocol": "loso",
+      "replica": 2,
+      "subjects": 9,
+      "size_bytes": 686382,
+      "path_prefix": "models/bcic2b/loso/replica2"
+    },
+    {
+      "name": "trace-inference-v1__bcic2b__loso__replica3.tar.gz",
+      "dataset": "bcic2b",
+      "protocol": "loso",
+      "replica": 3,
+      "subjects": 9,
+      "size_bytes": 694653,
+      "path_prefix": "models/bcic2b/loso/replica3"
+    },
+    {
+      "name": "trace-inference-v1__bcic2b__cross_session__replica1.tar.gz",
+      "dataset": "bcic2b",
+      "protocol": "cross_session",
+      "replica": 1,
+      "subjects": 9,
+      "size_bytes": 756493,
+      "path_prefix": "models/bcic2b/cross_session/replica1"
+    },
+    {
+      "name": "trace-inference-v1__bcic2b__cross_session__replica2.tar.gz",
+      "dataset": "bcic2b",
+      "protocol": "cross_session",
+      "replica": 2,
+      "subjects": 9,
+      "size_bytes": 759504,
+      "path_prefix": "models/bcic2b/cross_session/replica2"
+    },
+    {
+      "name": "trace-inference-v1__bcic2b__cross_session__replica3.tar.gz",
+      "dataset": "bcic2b",
+      "protocol": "cross_session",
+      "replica": 3,
+      "subjects": 9,
+      "size_bytes": 755977,
+      "path_prefix": "models/bcic2b/cross_session/replica3"
+    },
+    {
+      "name": "trace-inference-v1__openbmi__loso__replica1.tar.gz",
+      "dataset": "openbmi",
+      "protocol": "loso",
+      "replica": 1,
+      "subjects": 54,
+      "size_bytes": 12780556,
+      "path_prefix": "models/openbmi/loso/replica1"
+    },
+    {
+      "name": "trace-inference-v1__openbmi__loso__replica2.tar.gz",
+      "dataset": "openbmi",
+      "protocol": "loso",
+      "replica": 2,
+      "subjects": 54,
+      "size_bytes": 12778372,
+      "path_prefix": "models/openbmi/loso/replica2"
+    },
+    {
+      "name": "trace-inference-v1__openbmi__loso__replica3.tar.gz",
+      "dataset": "openbmi",
+      "protocol": "loso",
+      "replica": 3,
+      "subjects": 54,
+      "size_bytes": 12778395,
+      "path_prefix": "models/openbmi/loso/replica3"
+    },
+    {
+      "name": "trace-inference-v1__openbmi__cross_session__replica1.tar.gz",
+      "dataset": "openbmi",
+      "protocol": "cross_session",
+      "replica": 1,
+      "subjects": 54,
+      "size_bytes": 5945877,
+      "path_prefix": "models/openbmi/cross_session/replica1"
+    },
+    {
+      "name": "trace-inference-v1__openbmi__cross_session__replica2.tar.gz",
+      "dataset": "openbmi",
+      "protocol": "cross_session",
+      "replica": 2,
+      "subjects": 54,
+      "size_bytes": 5946175,
+      "path_prefix": "models/openbmi/cross_session/replica2"
+    },
+    {
+      "name": "trace-inference-v1__openbmi__cross_session__replica3.tar.gz",
+      "dataset": "openbmi",
+      "protocol": "cross_session",
+      "replica": 3,
+      "subjects": 54,
+      "size_bytes": 5945740,
+      "path_prefix": "models/openbmi/cross_session/replica3"
+    }
+  ]
+}

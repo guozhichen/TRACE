@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "trace-eeg"
+version = "0.2.0"
+description = "Pretrained TRACE inference and reproducible evaluation"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24", "torch>=2.1"]
+
+[project.optional-dependencies]
+data = ["mne>=1.6", "scipy>=1.10"]
+test = ["pytest>=8", "scikit-learn>=1.3"]
+
+[project.scripts]
+trace-download = "trace_inference.download:main"
+trace-predict = "trace_inference.cli:predict_main"
+trace-evaluate = "trace_inference.cli:evaluate_main"
+trace-profile = "trace_inference.cli:profile_main"
+trace-prepare-data = "trace_data.prepare:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+trace_inference = ["manifest.json"]
