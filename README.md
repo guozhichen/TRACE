@@ -32,9 +32,7 @@ and two protocols. Each checkpoint includes the normalization statistics,
 selected residual readout, and frozen route gains needed for inference.
 There is no fitting step. Downloaded models are placed in `models/`.
 
-While the repository is private, downloads require access to the repository and
-a `GH_TOKEN` or `GITHUB_TOKEN` environment variable with read access to its
-contents. Once public, the same command works without authentication. Assets
+Pretrained weights are publicly available without authentication. Assets
 can also be downloaded from [Releases](https://github.com/guozhichen/TRACE/releases/tag/inference-v1).
 
 ## Evaluate a benchmark
@@ -106,8 +104,7 @@ gain fitting, and internal experiment history are not included.
 
 ## Release status
 
-This is an inference-only release. The repository remains private during
-submission preparation and will be made public after submission. Complete
-training code will follow upon acceptance. Licensing and citation information
-will be finalized with the public release; no third-party dataset is licensed
-or redistributed by this repository.
+This is the public inference-only release. Complete training code and the
+training reproduction pipeline will be released upon acceptance of the paper.
+Licensing and citation information will be provided separately. Third-party
+datasets are not redistributed; their providers' terms continue to apply.
