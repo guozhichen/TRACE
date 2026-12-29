@@ -27,6 +27,11 @@ available from [Releases](https://github.com/guozhichen/TRACE/releases/tag/infer
 Each checkpoint includes the normalization statistics and frozen scoring
 parameters needed for inference.
 
+Use version 0.2.1 or later with the original `inference-v1` weights. It fixes
+the [electrode neighbourhoods](src/trace_eeg/_topology.py) for BCI IV 2a and
+OpenBMI so that ties between equally distant electrodes are resolved the
+same way on every platform. Existing weights do not need to be downloaded again.
+
 ## Evaluation
 
 Download and prepare the recordings following [Datasets](docs/datasets.md).

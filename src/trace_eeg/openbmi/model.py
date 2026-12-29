@@ -8,6 +8,7 @@ import math
 import torch
 import torch.nn.functional as F
 from torch import nn
+from .._topology import OPENBMI_NEIGHBOURS, highpass_matrix
 from ..compat import CheckpointCompatibleModule, legacy_attribute, legacy_keywords, paper_outputs
 from ..bcic2b.model import BCIC2bTemporalSpectralRoute, BCIC2bClassEvidenceDynamicsRoute, BCIC2bTemporallyIndexedMorphologyRoute, BCIC2bTopologyConditionedMorphologyRoute, COMPACT_INPUT_DIM, DIR2, READOUT_INPUT_DIM
 from ..bcic2a.model import BANDS, Conv2dWithConstraint, LinearWithConstraint
@@ -36,16 +37,9 @@ def _canonical(x: torch.Tensor) -> torch.Tensor:
 def _spatial_depthwise() -> nn.Module:
     return Conv2dWithConstraint(16, TOKEN_DIM, kernel_size=(CHANNELS, 1), groups=16, bias=False, max_norm=0.5)
 
-def _montage_graph() -> torch.Tensor:
-    positions = {'FC5': (-3.0, 1.0), 'FC3': (-2.0, 1.0), 'FC1': (-1.0, 1.0), 'FC2': (1.0, 1.0), 'FC4': (2.0, 1.0), 'FC6': (3.0, 1.0), 'C5': (-3.0, 0.0), 'C3': (-2.0, 0.0), 'C1': (-1.0, 0.0), 'Cz': (0.0, 0.0), 'C2': (1.0, 0.0), 'C4': (2.0, 0.0), 'C6': (3.0, 0.0), 'CP5': (-3.0, -1.0), 'CP3': (-2.0, -1.0), 'CP1': (-1.0, -1.0), 'CPz': (0.0, -1.0), 'CP2': (1.0, -1.0), 'CP4': (2.0, -1.0), 'CP6': (3.0, -1.0)}
-    coordinate = torch.tensor([positions[name] for name in CHANNEL_NAMES])
-    distance = torch.cdist(coordinate, coordinate)
-    graph = torch.eye(CHANNELS)
-    for row in range(CHANNELS):
-        neighbours = torch.argsort(distance[row])[1:5]
-        graph[row, neighbours] = -0.25
-    return graph
-GRAPH_HIGHPASS = _montage_graph()
+
+GRAPH_HIGHPASS = highpass_matrix(OPENBMI_NEIGHBOURS)
+
 
 class OpenBMITemporalSpectralRoute(BCIC2bTemporalSpectralRoute):
 

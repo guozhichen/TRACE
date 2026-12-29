@@ -37,7 +37,8 @@ by 100. These results do not use trial pooling or prediction ensembling.
 - OpenBMI session splitting matched the deployed aligned caches for all
   54 subjects × two sessions, including signal values, labels, dtype and order.
 - Authenticated download from the private GitHub Release was tested.
-- The standalone regression suite contains 45 passing tests.
+- Version 0.2.1 adds two regression tests for the fixed electrode graphs.
+  The suite passes all 47 tests.
 
 Scope and numerical checks are recorded in [verification.json](verification.json).
 Floating-point library, hardware and batch-size differences may cause small

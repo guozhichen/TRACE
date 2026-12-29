@@ -6,10 +6,10 @@ Output: four-class logits [batch, 4]
 from __future__ import annotations
 from dataclasses import dataclass
 import math
-import numpy as np
 import torch
 import torch.nn.functional as F
 from torch import nn
+from .._topology import BCIC2A_NEIGHBOURS, highpass_matrix
 from ..compat import CheckpointCompatibleModule, legacy_attribute, legacy_keywords, paper_outputs
 CHANNELS = 22
 SAMPLES = 1000
@@ -366,17 +366,9 @@ class CoreRoutes(CheckpointCompatibleModule):
         self.class_evidence_dynamics = ClassEvidenceDynamicsRoute()
         self.temporally_indexed_morphology = TemporallyIndexedMorphologyRoute()
         self.bandwise_covariance = BandwiseCovarianceHead(raw_mean, raw_std)
-_GRAPH_COORDINATES = np.asarray([(0, 3), (-2, 2), (-1, 2), (0, 2), (1, 2), (2, 2), (-3, 1), (-2, 1), (-1, 1), (0, 1), (1, 1), (2, 1), (3, 1), (-2, 0), (-1, 0), (0, 0), (1, 0), (2, 0), (-1, -1), (0, -1), (1, -1), (0, -2)], dtype=np.float32)
 
-def _graph_highpass_matrix() -> torch.Tensor:
-    distances = np.square(_GRAPH_COORDINATES[:, None] - _GRAPH_COORDINATES[None]).sum(-1)
-    np.fill_diagonal(distances, np.inf)
-    neighbours = np.argsort(distances, axis=1)[:, :4]
-    matrix = np.eye(len(_GRAPH_COORDINATES), dtype=np.float32)
-    for row, columns in enumerate(neighbours):
-        matrix[row, columns] -= 0.25
-    return torch.from_numpy(matrix)
-GRAPH_HIGHPASS = _graph_highpass_matrix()
+
+GRAPH_HIGHPASS = highpass_matrix(BCIC2A_NEIGHBOURS)
 
 def _log_descriptor(covariance: torch.Tensor, triangle: torch.Tensor) -> torch.Tensor:
     mean_variance = covariance.diagonal(dim1=1, dim2=2).mean(1).clamp_min(1e-06)
