@@ -70,3 +70,9 @@ trace-profile --checkpoint models/bcic2a/loso/replica1/subject01.pt --graph both
 The command reports registered parameters and executed active MACs for one
 1,000-sample trial. The counting convention and reference/optimized comparison
 are described in [Complexity](docs/complexity.md).
+
+## License
+
+The [TRACE Research License](LICENSE) covers the inference code and pretrained
+weights. It allows local use and modification for noncommercial research and
+teaching. Commercial use and redistribution require written permission.

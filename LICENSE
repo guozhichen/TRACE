@@ -1,0 +1,23 @@
+TRACE Research License
+
+This license covers the TRACE inference code and documentation in this
+repository and the pretrained checkpoints published by the authors in the
+inference-v1 release.
+
+You may download, copy, run and modify these materials locally for
+noncommercial research, teaching, and reproduction of the published results.
+You may publish your findings and evaluation results. Please cite the TRACE
+paper or link to https://github.com/guozhichen/TRACE when reporting results.
+
+Keep this notice and any existing attribution notices with your copies.
+Commercial use, sublicensing, and redistribution of the materials or modified
+versions require prior written permission from the rights holders. This
+license does not limit rights you have under applicable law or GitHub's terms
+of service.
+
+Third-party software and EEG datasets are governed by their own terms.
+No license is granted to unpublished materials. All other rights are reserved.
+
+The materials are provided "as is", without warranties of any kind. To the
+extent permitted by law, the rights holders are not liable for damages
+arising from their use.
